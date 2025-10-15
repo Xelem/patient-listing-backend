@@ -1,0 +1,23 @@
+# Node
+node_modules/
+.env
+dist/
+build/
+*.log
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Others
+*.local
