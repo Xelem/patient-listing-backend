@@ -9,7 +9,7 @@ dotenv.config()
 const app = express()
 
 // Environment variables
-const FHIR_BASE_URL = process.env.FHIR_BASE_URL || 'http://localhost:8080/fhir'
+const FHIR_BASE_URL = process.env.FHIR_BASE_URL || 'http://hapi.fhir.org/baseR4'
 const PORT = Number(process.env.PORT) || 3001
 
 // Basic middleware
