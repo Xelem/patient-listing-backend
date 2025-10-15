@@ -3,6 +3,8 @@ import { createProxyMiddleware, Options } from 'http-proxy-middleware'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import morgan from 'morgan'
+import crypto from 'crypto'
+import { v2 as cloudinary } from 'cloudinary'
 
 dotenv.config()
 
@@ -18,6 +20,28 @@ app.use(express.json())
 if (process.env.NODE_ENV === 'development') {
     app.use(morgan('dev'))
 }
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+})
+
+app.get('/cloudinary-signature', (req, res) => {
+    const timestamp = Math.round(new Date().getTime() / 1000)
+    const paramsToSign = `timestamp=${timestamp}${process.env.CLOUDINARY_API_SECRET}`
+    const signature = crypto
+        .createHash('sha1')
+        .update(paramsToSign)
+        .digest('hex')
+
+    res.json({
+        timestamp,
+        signature,
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+        apiKey: process.env.CLOUDINARY_API_KEY,
+    })
+})
 
 // Inject a FHIR meta tag for all POST/PUT resources created by your app
 app.use('/fhir', (req: Request, res: Response, next: NextFunction) => {
