@@ -1,4 +1,4 @@
-import express, { Request, Response, NextFunction } from 'express'
+import express, { Request, Response } from 'express'
 import { createProxyMiddleware, Options } from 'http-proxy-middleware'
 import cors from 'cors'
 import dotenv from 'dotenv'
@@ -43,22 +43,22 @@ app.get('/cloudinary-signature', (req, res) => {
     })
 })
 
-// Inject a FHIR meta tag for all POST/PUT resources created by your app
-app.use('/fhir', (req: Request, res: Response, next: NextFunction) => {
-    const method = req.method.toUpperCase()
-    if ((method === 'POST' || method === 'PUT') && req.body?.resourceType) {
-        req.body.meta = req.body.meta || {}
-        req.body.meta.tag = [
-            ...(req.body.meta.tag || []),
-            {
-                system: 'http://tmf.health/apps',
-                code: 'patient-listing-app',
-                display: 'Patient Listing App',
-            },
-        ]
-    }
-    next()
-})
+// Inject a FHIR meta tag for all POST/PUT resources created by your app: This line of code worked but created issues with the proxy.
+// app.use('/fhir', (req: Request, res: Response, next: NextFunction) => {
+//     const method = req.method.toUpperCase()
+//     if ((method === 'POST' || method === 'PUT') && req.body?.resourceType) {
+//         req.body.meta = req.body.meta || {}
+//         req.body.meta.tag = [
+//             ...(req.body.meta.tag || []),
+//             {
+//                 system: 'http://tmf.health/apps',
+//                 code: 'patient-listing-app',
+//                 display: 'Patient Listing App',
+//             },
+//         ]
+//     }
+//     next()
+// })
 
 // Proxy middleware to forward all FHIR requests
 app.use(
